@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Black Pearl・D・Gorgeous Life | BUYMA Operations</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Noto+Sans+JP:wght@300;400;700&family=Shippori+Mincho:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* ===== CSS カスタム変数 ===== */
+        :root {
+            --gold: #d4af37;
+            --deep-black: #0a0a0a;
+            --ocean-blue: #00121a;
+        }
+
+        /* ===== ベーススタイル ===== */
+        body {
+            background-color: var(--deep-black);
+            color: #e0e0e0;
+            font-family: 'Noto Sans JP', sans-serif;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .font-cinzel {
+            font-family: 'Cinzel', serif;
+        }
+
+        .serif-jp {
+            font-family: 'Shippori Mincho', serif;
+        }
+
+        /* ===== ゴールドカラー ===== */
+        .gold-text {
+            color: var(--gold);
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+        }
+
+        .gold-border {
+            border-color: var(--gold);
+        }
+
+        .bg-gold {
+            background-color: var(--gold);
+        }
+
+        /* ===== パララックス ===== */
+        .parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        /* iOS / モバイルではパララックスを無効化 */
+        @media (max-width: 768px) {
+            .parallax {
+                background-attachment: scroll;
+            }
+        }
+
+        /* ===== ヒーローオーバーレイ ===== */
+        .hero-overlay {
+            background: linear-gradient(
+                to bottom,
+                rgba(10, 10, 10, 0.4) 0%,
+                rgba(10, 10, 10, 1) 100%
+            );
+        }
+
+        /* ===== カードグラス ===== */
+        .card-glass {
+            background: rgba(20, 20, 20, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .card-glass:hover {
+            border-color: var(--gold);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.1);
+        }
+
+        /* ===== フェードインアニメーション ===== */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-tagline {
+            animation: fadeInDown 1.2s ease forwards;
+        }
+
+        .hero-title {
+            animation: fadeInUp 1.4s ease 0.3s both;
+        }
+
+        .hero-subtitle {
+            animation: fadeInUp 1.4s ease 0.6s both;
+        }
+
+        .hero-cta {
+            animation: fadeInUp 1.4s ease 0.9s both;
+        }
+
+        /* ===== スクロールアニメーション ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== スクロールインジケーター ===== */
+        @keyframes scrollBounce {
+            0%, 100% { transform: translateY(0); }
+            50%       { transform: translateY(8px); }
+        }
+
+        .scroll-indicator {
+            animation: scrollBounce 2s ease-in-out infinite;
+        }
+
+        /* ===== ハンバーガーメニュー ===== */
+        .hamburger span {
+            display: block;
+            width: 24px;
+            height: 1px;
+            background: #e0e0e0;
+            transition: all 0.3s ease;
+        }
+
+        .hamburger.open span:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+        }
+
+        .hamburger.open span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.open span:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+        }
+
+        /* ===== モバイルナビ ===== */
+        #mobile-nav {
+            transition: max-height 0.4s ease, opacity 0.4s ease;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+
+        #mobile-nav.open {
+            max-height: 300px;
+            opacity: 1;
+        }
+
+        /* ===== セクション区切り線 ===== */
+        .section-divider {
+            width: 48px;
+            height: 1px;
+            background-color: var(--gold);
+            display: inline-block;
+            vertical-align: middle;
+            margin-right: 16px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========== Header ========== -->
+    <header id="site-header" class="fixed w-full z-50 bg-black/50 backdrop-blur-md transition-all duration-300">
+        <div class="px-6 py-4 flex justify-between items-center max-w-7xl mx-auto">
+            <!-- ロゴ -->
+            <a href="#" class="text-xl md:text-2xl font-bold font-cinzel gold-text tracking-widest leading-none">
+                BLACK PEARL <span class="text-white">D</span> GORGEOUS
+            </a>
+
+            <!-- デスクトップナビ -->
+            <nav class="hidden md:flex space-x-8 font-cinzel text-sm tracking-widest">
+                <a href="#concept" class="hover:text-[#d4af37] transition-colors duration-200">CONCEPT</a>
+                <a href="#service" class="hover:text-[#d4af37] transition-colors duration-200">SERVICE</a>
+                <a href="#profile" class="hover:text-[#d4af37] transition-colors duration-200">CAPTAIN</a>
+                <a href="#access"  class="hover:text-[#d4af37] transition-colors duration-200">ACCESS</a>
+            </nav>
+
+            <!-- ハンバーガーボタン（モバイル） -->
+            <button id="hamburger-btn" class="hamburger md:hidden flex flex-col justify-between h-[17px] cursor-pointer" aria-label="メニューを開く">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+
+        <!-- モバイルナビ -->
+        <nav id="mobile-nav" class="md:hidden bg-black/90 px-6 font-cinzel text-sm tracking-widest">
+            <div class="flex flex-col space-y-5 py-6">
+                <a href="#concept" class="hover:text-[#d4af37] transition-colors duration-200 mobile-nav-link">CONCEPT</a>
+                <a href="#service" class="hover:text-[#d4af37] transition-colors duration-200 mobile-nav-link">SERVICE</a>
+                <a href="#profile" class="hover:text-[#d4af37] transition-colors duration-200 mobile-nav-link">CAPTAIN</a>
+                <a href="#access"  class="hover:text-[#d4af37] transition-colors duration-200 mobile-nav-link">ACCESS</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ========== Hero Section ========== -->
+    <section
+        class="relative h-screen flex items-center justify-center parallax"
+        style="background-image: url('https://images.unsplash.com/photo-1516108317508-6788f6a160e9?q=80&w=2070&auto=format&fit=crop');"
+    >
+        <div class="absolute inset-0 hero-overlay"></div>
+
+        <div class="relative z-10 text-center px-4">
+            <p class="hero-tagline font-cinzel gold-text tracking-[0.5em] mb-4 text-sm md:text-base">
+                VOYAGE TO EXCELLENCE
+            </p>
+            <h1 class="hero-title text-4xl md:text-7xl font-bold font-cinzel mb-6 tracking-tighter leading-tight">
+                Black Pearl<br>
+                <span class="gold-text">D</span><br>
+                Gorgeous Life
+            </h1>
+            <p class="hero-subtitle text-lg md:text-xl serif-jp max-w-2xl mx-auto font-light leading-relaxed">
+                世界の果てから、あなただけの「至高の宝」を。
+            </p>
+            <div class="hero-cta mt-12">
+                <a
+                    href="#concept"
+                    class="inline-block px-10 py-4 border gold-border gold-text font-cinzel tracking-widest hover:bg-gold hover:text-black transition-all duration-500"
+                >
+                    DISCOVER MORE
+                </a>
+            </div>
+        </div>
+
+        <!-- スクロールインジケーター -->
+        <div class="scroll-indicator absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center">
+            <span class="text-[10px] font-cinzel tracking-widest mb-2 opacity-60">SCROLL</span>
+            <div class="w-[1px] h-12 bg-gradient-to-b from-[#d4af37] to-transparent"></div>
+        </div>
+    </section>
+
+    <!-- ========== Concept Section ========== -->
+    <section id="concept" class="py-24 px-6 bg-[#0a0a0a]">
+        <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center gap-16">
+
+            <!-- 画像 -->
+            <div class="reveal w-full md:w-1/2 relative">
+                <div class="absolute -top-4 -left-4 w-24 h-24 border-t-2 border-l-2 gold-border pointer-events-none"></div>
+                <img
+                    src="https://images.unsplash.com/photo-1589492477829-5e65395b66cc?q=80&w=1974&auto=format&fit=crop"
+                    alt="コンパスと高級品"
+                    class="w-full h-[500px] object-cover rounded-sm grayscale hover:grayscale-0 transition-all duration-1000 shadow-2xl"
+                >
+                <div class="absolute -bottom-4 -right-4 w-24 h-24 border-b-2 border-r-2 gold-border pointer-events-none"></div>
+            </div>
+
+            <!-- テキスト -->
+            <div class="reveal w-full md:w-1/2">
+                <h2 class="text-3xl font-cinzel gold-text mb-8 tracking-widest flex items-center">
+                    <span class="section-divider"></span>
+                    THE CONCEPT
+                </h2>
+                <p class="serif-jp text-xl leading-loose mb-6">
+                    「Black Pearl」は、数多の海を越え、嵐を潜り抜け、唯一無二の輝きを放つ黒真珠のように。
+                </p>
+                <p class="text-gray-400 leading-relaxed">
+                    私たちは、世界中のマーケットを航海し、まだ誰も見ぬ価値、そして手に取るだけで人生が「ゴージャス」に変わる逸品を探し出します。BUYMAという広大な大海原において、私たちは確かな審美眼を持つ羅針盤となり、あなたのライフスタイルを彩る秘宝をお届けします。
+                </p>
+                <div class="mt-10 font-cinzel text-sm tracking-widest flex gap-8">
+                    <div>
+                        <span class="block gold-text text-2xl mb-1">24/7</span>
+                        GLOBAL TRACKING
+                    </div>
+                    <div>
+                        <span class="block gold-text text-2xl mb-1">100%</span>
+                        AUTHENTICITY
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ========== Service Section ========== -->
+    <section id="service" class="py-24 px-6 bg-[#0d0d0d] relative overflow-hidden">
+
+        <!-- 背景装飾（コンパスローズ） -->
+        <div class="absolute top-1/2 left-0 -translate-y-1/2 opacity-5 pointer-events-none" aria-hidden="true">
+            <svg width="400" height="400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.5" class="text-[#d4af37]">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M12 2v20M2 12h20M12 2l2 4 4 2-4 2-2 4-2-4-4-2 4-2z"/>
+            </svg>
+        </div>
+
+        <div class="max-w-6xl mx-auto relative z-10">
+            <div class="reveal text-center mb-16">
+                <h2 class="text-4xl font-cinzel gold-text mb-4 tracking-[0.3em]">OUR MISSION</h2>
+                <p class="text-gray-500 font-cinzel text-xs tracking-[0.5em]">BUYMA OPERATIONS &amp; LOGISTICS</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+                <!-- カード 1 -->
+                <div class="reveal card-glass p-10 text-center">
+                    <div class="w-16 h-16 mx-auto mb-6 flex items-center justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 gold-text" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
+                                d="M9 20l-5.447-2.724A2 2 0 013 15.382V6.618a2 2 0 011.553-1.944L9 3m0 17l9.945-4.977A2 2 0 0020 13.066V4.293a2 2 0 00-2.515-1.932L9 3m0 17V3"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-cinzel text-xl gold-text mb-4">GLOBAL SOURCING</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        欧州を中心に、現地のパートナーと提携。日本未入荷品や限定モデルを、独自のネットワークでいち早く確保します。
+                    </p>
+                </div>
+
+                <!-- カード 2 -->
+                <div class="reveal card-glass p-10 text-center">
+                    <div class="w-16 h-16 mx-auto mb-6 flex items-center justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 gold-text" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
+                                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-cinzel text-xl gold-text mb-4">CONCIERGE</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        ただ売るのではなく、お客様の「理想」をカタチに。パーソナルショッパーとして、最高のエクスペリエンスを提供します。
+                    </p>
+                </div>
+
+                <!-- カード 3 -->
+                <div class="reveal card-glass p-10 text-center">
+                    <div class="w-16 h-16 mx-auto mb-6 flex items-center justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 gold-text" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
+                                d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-7.714 2.143L11 21l-2.286-6.857L1 12l7.714-2.143L11 3z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-cinzel text-xl gold-text mb-4">GORGEOUS QUALITY</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        梱包から発送まで、一点の曇りもないプロフェッショナリズム。手元に届いた瞬間から、物語は始まっています。
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== Profile Section ========== -->
+    <section id="profile" class="py-32 px-6 bg-black relative overflow-hidden">
+
+        <!-- 背景装飾（円） -->
+        <div class="absolute inset-0 opacity-10 flex justify-center items-center pointer-events-none" aria-hidden="true">
+            <div class="w-[800px] h-[800px] border border-[#d4af37] rounded-full rotate-45"></div>
+            <div class="absolute w-[600px] h-[600px] border border-[#d4af37]/50 rounded-full -rotate-12"></div>
+        </div>
+
+        <div class="max-w-3xl mx-auto relative z-10 text-center">
+
+            <!-- 見出し -->
+            <div class="reveal mb-12">
+                <p class="font-cinzel gold-text tracking-[0.4em] mb-4 text-sm">THE CAPTAIN</p>
+                <h2 class="text-4xl md:text-5xl serif-jp mb-2">蓮見 元昭</h2>
+                <p class="text-lg font-cinzel text-gray-400 tracking-widest">Motoaki Hasumi</p>
+                <div class="mt-8 w-16 h-[2px] bg-[#d4af37] mx-auto"></div>
+            </div>
+
+            <!-- 本文 -->
+            <div class="reveal space-y-8">
+                <blockquote class="text-xl md:text-2xl text-gray-200 leading-loose serif-jp italic px-4">
+                    人生という長い航路において、<br />自分を最高に表現する装備（アイテム）を整えること。<br />それは、自信という名の追い風を生む行為です。
+                </blockquote>
+                <div class="max-w-2xl mx-auto text-sm md:text-base text-gray-500 leading-relaxed px-4">
+                    <p>
+                        Black Pearl・D・Gorgeous Life 代表。長年のバイヤー経験を活かし、BUYMAを中心に世界中のハイエンドブランドを取り扱う。
+                    </p>
+                    <p class="mt-4">
+                        ただの「物販」に留まらない、顧客一人ひとりの人生に華を添えるパーソナルな提案を得意とする。世界のトレンドをいち早く掴み、お客様のライフスタイルを劇的に変える「運命の一品」との出会いをプロデュースします。
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ========== Info Section ========== -->
+    <section id="access" class="py-24 px-6 bg-[#0a0a0a] border-t border-gray-900">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="reveal">
+                <h2 class="text-2xl font-cinzel gold-text mb-12 tracking-widest">
+                    OFFICE INFORMATION
+                    <span class="block w-16 h-[1px] bg-[#d4af37] mx-auto mt-4"></span>
+                </h2>
+            </div>
+
+            <div class="reveal grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-4 serif-jp">
+
+                <div class="p-6">
+                    <p class="text-gray-500 font-cinzel text-xs tracking-widest mb-3">BUSINESS NAME</p>
+                    <p class="text-lg leading-relaxed">
+                        Black Pearl・D<br>
+                        Gorgeous Life
+                    </p>
+                </div>
+
+                <div class="p-6 border-y md:border-y-0 md:border-x border-gray-800">
+                    <p class="text-gray-500 font-cinzel text-xs tracking-widest mb-3">ADDRESS</p>
+                    <p class="text-lg leading-relaxed">
+                        〒464-0038<br>
+                        愛知県名古屋市千種区<br>
+                        春里町1-21-4
+                    </p>
+                </div>
+
+                <div class="p-6">
+                    <p class="text-gray-500 font-cinzel text-xs tracking-widest mb-3">BUSINESS DOMAIN</p>
+                    <p class="text-lg leading-relaxed">
+                        BUYMA 運営<br>
+                        グローバルバイヤー業務
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== Footer ========== -->
+    <footer class="py-12 bg-black text-center border-t border-gray-900">
+        <div class="mb-8 flex justify-center space-x-6">
+            <a href="#" class="w-10 h-10 rounded-full border border-gray-800 flex items-center justify-center hover:border-[#d4af37] transition-colors duration-200" aria-label="Instagram">
+                <span class="font-cinzel text-[10px] gold-text">IG</span>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-full border border-gray-800 flex items-center justify-center hover:border-[#d4af37] transition-colors duration-200" aria-label="Facebook">
+                <span class="font-cinzel text-[10px] gold-text">FB</span>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-full border border-gray-800 flex items-center justify-center hover:border-[#d4af37] transition-colors duration-200" aria-label="X (Twitter)">
+                <span class="font-cinzel text-[10px] gold-text">TW</span>
+            </a>
+        </div>
+        <p class="font-cinzel text-[10px] tracking-[0.3em] text-gray-600">
+            &copy; 2025 BLACK PEARL&middot;D&middot;GORGEOUS LIFE. ALL RIGHTS RESERVED.
+        </p>
+    </footer>
+
+    <!-- ========== JavaScript ========== -->
+    <script>
+        /* ---- スムーススクロール ---- */
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const target = document.querySelector(this.getAttribute('href'));
+                if (!target) return;
+                e.preventDefault();
+                const headerHeight = document.getElementById('site-header').offsetHeight;
+                const top = target.getBoundingClientRect().top + window.scrollY - headerHeight;
+                window.scrollTo({ top, behavior: 'smooth' });
+            });
+        });
+
+        /* ---- ハンバーガーメニュー ---- */
+        const hamburgerBtn = document.getElementById('hamburger-btn');
+        const mobileNav    = document.getElementById('mobile-nav');
+
+        hamburgerBtn.addEventListener('click', () => {
+            hamburgerBtn.classList.toggle('open');
+            mobileNav.classList.toggle('open');
+        });
+
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburgerBtn.classList.remove('open');
+                mobileNav.classList.remove('open');
+            });
+        });
+
+        /* ---- スクロール時ヘッダー背景強化 ---- */
+        const siteHeader = document.getElementById('site-header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 60) {
+                siteHeader.classList.add('bg-black/80');
+                siteHeader.classList.remove('bg-black/50');
+            } else {
+                siteHeader.classList.add('bg-black/50');
+                siteHeader.classList.remove('bg-black/80');
+            }
+        });
+
+        /* ---- スクロールアニメーション（reveal） ---- */
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+    </script>
+
+</body>
+</html>
